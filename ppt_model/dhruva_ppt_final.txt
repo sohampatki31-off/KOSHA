@@ -1,0 +1,243 @@
+SLIDE DIMENSIONS: 12192000 x 6858000
+
+--- Slide 1 (layout: Title Slide) ---
+[shape: AUTO_SHAPE (1), name=Rectangle 24]
+[shape: FREEFORM (5), name=Freeform: Shape 26]
+[shape: PICTURE (13), name=Picture 4]
+[PICTURE SHAPE]
+[shape: PLACEHOLDER (14), name=Subtitle 3]
+TITLE PAGE
+[shape: PLACEHOLDER (14), name=Title 7]
+SMART INDIA HACKATHON 2026
+[shape: TEXT_BOX (17), name=TextBox 9]
+Problem Statement ID – SIH26168
+Problem Statement Title- AI-ML based Intelligent Dead Reckoning system for seamless navigation
+Theme- Smart Vehicles
+PS Category- Software 
+Team ID- F2BC5B
+Team Name- Slothdevs
+[shape: PICTURE (13), name=Picture 1]
+[PICTURE SHAPE]
+
+--- Slide 2 (layout: Title and Content) ---
+[shape: AUTO_SHAPE (1), name=Rectangle 8]
+[shape: PLACEHOLDER (14), name=Title 1]
+IDEA TITLE
+[shape: TEXT_BOX (17), name=TextBox 8]
+Proposed Solution- DHRUVA
+A real-time mobile navigation app that determines the vehicle’s position during emergencies, blackouts and no signal scenarios using only the phone’s sensors
+
+
+
+AI speed model to learn velocity from the vehicle’s vibration signature without the need of wheel speed sensors, efficient dead reckoning.
+GNSS and INS fusion that continuously corrects sensor drift whenever signal is available.
+Smart map matching filter using OSM that applies road layout as a constraint to prevent drift.
+In-vehicle alignment and calibration that figures out the phone's orientation inside the vehicle on its own, with no manual setup.
+[shape: PLACEHOLDER (14), name=Slide Number Placeholder 5]
+2
+[shape: PLACEHOLDER (14), name=Footer Placeholder 6]
+@SIH Idea submission- Template
+[shape: AUTO_SHAPE (1), name=Oval 9]
+Slothdevs
+[shape: PICTURE (13), name=Picture 10]
+[PICTURE SHAPE]
+[shape: AUTO_SHAPE (1), name=Rectangle: Rounded Corners 12]
+How it addresses the problem?
+[shape: TEXT_BOX (17), name=TextBox 14]
+Uninterrupted turn-by-turn voice guidance: inside tunnels and underpasses, so you never miss an exit.
+Always anchored: holds the last verified position and road data, ready the instant signal drops.
+Accuracy first: drift target under 10% of distance travelled.
+Stays visible: live location stays visible to family and emergency control rooms.
+[shape: AUTO_SHAPE (1), name=Scroll: Horizontal 15]
+Innovation and Uniqueness
+[shape: PICTURE (13), name=Picture 4]
+[PICTURE SHAPE]
+
+--- Slide 3 (layout: Title and Content) ---
+[shape: AUTO_SHAPE (1), name=Rectangle: Rounded Corners 17416]
+[shape: AUTO_SHAPE (1), name=Rectangle: Rounded Corners 17415]
+[shape: AUTO_SHAPE (1), name=Rectangle: Rounded Corners 17413]
+[shape: AUTO_SHAPE (1), name=Rectangle: Rounded Corners 17412]
+[shape: TEXT_BOX (17), name=TextBox 8]
+Frontend:
+
+
+
+Backend:
+
+
+
+AI&ML:
+
+
+Database: 
+
+
+API: 
+
+
+Cloud Deployment:
+
+
+Tooling:
+[shape: PLACEHOLDER (14), name=Title 1]
+TECHNICAL APPROACH
+[shape: PLACEHOLDER (14), name=Slide Number Placeholder 5]
+3
+[shape: AUTO_SHAPE (1), name=Oval 10]
+Slothdevs
+[shape: PICTURE (13), name=Picture 11]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 2]
+[PICTURE SHAPE]
+[shape: TEXT_BOX (17), name=TextBox 4]
+Technology Stack
+[shape: PICTURE (13), name=Picture 16]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 14]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 19]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 21]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 23]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 25]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 27]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 29]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 31]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 33]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 35]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 37]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 41]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 43]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 49]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 51]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 53]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 55]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 57]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 59]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 61]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 17407]
+[PICTURE SHAPE]
+[shape: AUTO_SHAPE (1), name=Rectangle 9]
+[shape: PLACEHOLDER (14), name=Footer Placeholder 6]
+@SIH Idea submission- Template
+[shape: PICTURE (13), name=Picture 3]
+[PICTURE SHAPE]
+[shape: AUTO_SHAPE (1), name=Rectangle 17417]
+
+--- Slide 4 (layout: Title and Content) ---
+[shape: AUTO_SHAPE (1), name=Rectangle 9]
+[shape: PLACEHOLDER (14), name=Title 1]
+FEASIBILITY AND VIABILITY
+[shape: PLACEHOLDER (14), name=Slide Number Placeholder 5]
+4
+[shape: PLACEHOLDER (14), name=Footer Placeholder 6]
+@SIH Idea submission- Template
+[shape: AUTO_SHAPE (1), name=Oval 11]
+Slothdevs
+[shape: PICTURE (13), name=Picture 10]
+[PICTURE SHAPE]
+[shape: TEXT_BOX (17), name=TextBox 1]
+Feasibility
+[shape: AUTO_SHAPE (1), name=Flowchart: Alternate Process 3]
+Proven, not experimental - the same inertial dead reckoning that guides commercial aircraft and ships is now adapted to phone sensors
+
+Runs entirely on sensors present in every smartphone, so no extra manufacturing or hardware installation
+
+Uses a public, ready-to-use vehicle navigation dataset for training the speed model
+
+Free training infrastructure and open-source maps, no paid licences or API keys
+Lightweight enough to run in real time on entry-level Android phones
+[shape: None, name=Diagram 4]
+[shape: AUTO_SHAPE (1), name=Arrow: Right 7]
+[shape: AUTO_SHAPE (1), name=Arrow: Right 8]
+[shape: AUTO_SHAPE (1), name=Arrow: Right 12]
+[shape: AUTO_SHAPE (1), name=Arrow: Right 13]
+[shape: TEXT_BOX (17), name=TextBox 19]
+Business Potential
+[shape: AUTO_SHAPE (1), name=Flowchart: Alternate Process 2]
+Can be a free consumer app to build the user base, with paid business tiers generating revenue
+
+Data analytics services observing where signal fails can be sold to insurers and mapping companies
+
+Government and enterprise deployments for ambulances, mining, ports and defence transport
+
+--- Slide 5 (layout: Title and Content) ---
+[shape: AUTO_SHAPE (1), name=Rectangle 9]
+[shape: PLACEHOLDER (14), name=Title 1]
+IMPACT AND BENEFITS
+[shape: PLACEHOLDER (14), name=Slide Number Placeholder 5]
+5
+[shape: PLACEHOLDER (14), name=Footer Placeholder 6]
+@SIH Idea submission- Template
+[shape: AUTO_SHAPE (1), name=Oval 11]
+Slothdevs
+[shape: PICTURE (13), name=Picture 10]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 4]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 8]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 13]
+[PICTURE SHAPE]
+[shape: AUTO_SHAPE (1), name=Rounded Rectangle 17409]
+[shape: AUTO_SHAPE (1), name=Rounded Rectangle 17410]
+KEY BENEFITS
+[shape: TEXT_BOX (17), name=TextBox 17411]
+No new hardware runs on the phone the driver already owns, with nothing fitted to the vehicle
+Fully offline no SIM, no mobile data and no paid map API keys during navigation
+Any vehicle, any mount two-wheelers, trucks and older cars, with the phone at any angle
+Honest accuracy a live confidence radius shows when the estimate weakens instead of hiding it
+Sensor-agnostic engine the same models run on external IMU hardware, not only smartphones
+Free to scale inference runs on the device, so more users add no server cost
+Instant handover no freeze and no jumping marker when signal drops or returns
+Works where maps go dark tunnels, basements, urban canyons and forested highways
+
+--- Slide 6 (layout: Title and Content) ---
+[shape: AUTO_SHAPE (1), name=Rectangle 9]
+[shape: PLACEHOLDER (14), name=Title 1]
+RESEARCH AND REFERENCES
+[shape: PLACEHOLDER (14), name=Slide Number Placeholder 5]
+6
+[shape: PLACEHOLDER (14), name=Footer Placeholder 6]
+@SIH Idea submission- Template
+[shape: AUTO_SHAPE (1), name=Oval 8]
+Slothdevs
+[shape: PICTURE (13), name=Picture 11]
+[PICTURE SHAPE]
+[shape: AUTO_SHAPE (1), name=Rectangle: Rounded Corners 2]
+Concept 
+https://spherefixgnss.com/automotive-dead-reckoning-gnss-imu-fusion/
+Machine Learning-Driven Analysis of Smartphone IMU Data for Position and Step Counting-
+https://ieeexplore.ieee.org/document/10957009
+[shape: AUTO_SHAPE (1), name=Rectangle: Rounded Corners 3]
+Truck crash on NH-59, Odisha, November 2025A cabbage-laden truck plunged into a gorge on the Kandhamal-Ganjam border when the driver's navigation app went offline in the steep, dark Gazalbadi Ghat; three people were seriously injured. Police registered a case investigating the role of the navigation failure.
+https://futuremobilitymedia.com/news/maps-navigation/truck-carrying-cabbage-plunges-into-gorge-in-odisha-after-gps-fails-3-injured/
+[shape: AUTO_SHAPE (1), name=Rectangle: Rounded Corners 7]
+465 GPS spoofing incidents, India–Pakistan border regionThe Centre informed the Lok Sabha that 465 GPS spoofing and interference incidents were reported between November 2023 and February 2025, concentrated around Amritsar and Jammu.
+https://www.shankariasparliament.com/current-affairs/prelim-bits-6/prelim-bits-5/gps-spoofing
+[shape: AUTO_SHAPE (1), name=Rectangle: Rounded Corners 10]
+An IATA report recorded roughly 4.3 lakh cases of GPS jamming and spoofing over conflict zones in 2024, a 62% rise from 2023. India's borders with Pakistan and Myanmar rank among the top five regions where over 10% of vehicles report poor navigation accuracy.
+[shape: AUTO_SHAPE (1), name=Flowchart: Alternate Process 13]
+User discovery and User research
+
+Conversations with a commercial truck driver operating across Maharashtra and a private vehicle user confirmed both failure modes. The driver reported losing navigation on ghat and rural stretches where mobile coverage drops and wanted an easy-to-use solution. The private user reported being unable to navigate near army camp areas due to signal jamming; he is a civilian based in Udhampur, Jammu.
+

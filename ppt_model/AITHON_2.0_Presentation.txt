@@ -1,0 +1,208 @@
+SLIDE DIMENSIONS: 9144000 x 5143500
+
+--- Slide 1 (layout: DEFAULT) ---
+[shape: TEXT_BOX (17), name=Text 21]
+AITHON 2.0
+[shape: TEXT_BOX (17), name=Text 22]
+TITLE PAGE
+[shape: TEXT_BOX (17), name=Text 24]
+Problem Statement Track  —
+[shape: TEXT_BOX (17), name=Text 26]
+Problem Statement Title  —
+[shape: TEXT_BOX (17), name=Text 30]
+PS Category  —  Software / Hardware
+[shape: TEXT_BOX (17), name=Text 34]
+Team Name  —
+[shape: AUTO_SHAPE (1), name=Rectangle 44]
+@AITHON2.0 Template Submission
+[shape: PICTURE (13), name=Picture 46]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 4]
+[PICTURE SHAPE]
+
+--- Slide 2 (layout: DEFAULT) ---
+[shape: TEXT_BOX (17), name=Text 22]
+IDEA TITLE
+[shape: TEXT_BOX (17), name=Text 25]
+PROJECT / IDEA NAME
+[shape: TEXT_BOX (17), name=Text 26]
+[ Enter the project or idea name ]
+[shape: TEXT_BOX (17), name=Text 29]
+ONE-LINE TAGLINE
+[shape: TEXT_BOX (17), name=Text 30]
+[ A crisp single-line tagline that captures the idea ]
+[shape: TEXT_BOX (17), name=Text 33]
+PROBLEM BEING ADDRESSED
+[shape: TEXT_BOX (17), name=Text 34]
+[ Describe the core problem this idea solves in 2–3 lines ]
+[shape: TEXT_BOX (17), name=Text 37]
+PROPOSED SOLUTION
+[shape: TEXT_BOX (17), name=Text 38]
+[ Summarize the proposed solution and its key differentiators ]
+[shape: TEXT_BOX (17), name=Text 42]
+[shape: AUTO_SHAPE (1), name=Rectangle 45]
+@AITHON2.0 Template Submission
+[shape: PICTURE (13), name=Picture 49]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 4]
+[PICTURE SHAPE]
+
+--- Slide 3 (layout: DEFAULT) ---
+[shape: TEXT_BOX (17), name=Text 22]
+TECHNICAL APPROACH
+[shape: TEXT_BOX (17), name=Text 38]
+TECHNOLOGIES / TOOLS USED
+[shape: TEXT_BOX (17), name=Text 39]
+Frontend & Backend frameworks
+AI / ML libraries & models
+Cloud & deployment tools
+Version control & CI/CD
+[shape: TEXT_BOX (17), name=Text 41]
+SYSTEM ARCHITECTURE
+[shape: TEXT_BOX (17), name=Text 42]
+Modular, layered architecture
+AI/ML components for core logic
+Database, API & cloud integration
+Secure, scalable request flow
+[shape: AUTO_SHAPE (1), name=Rectangle 47]
+@AITHON2.0 Template Submission
+[shape: PICTURE (13), name=Picture 51]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 4]
+[PICTURE SHAPE]
+
+--- Slide 4 (layout: DEFAULT) ---
+[shape: AUTO_SHAPE (1), name=Shape 17]
+[shape: TEXT_BOX (17), name=Text 22]
+FEASIBILITY AND VIABILITY
+[shape: TEXT_BOX (17), name=Text 26]
+TECHNICAL FEASIBILITY
+[shape: TEXT_BOX (17), name=Text 27]
+Availability of required technologies
+Development requirements & resources
+[shape: TEXT_BOX (17), name=Text 31]
+OPERATIONAL FEASIBILITY
+[shape: TEXT_BOX (17), name=Text 32]
+Ease of implementation
+Ease of adoption by users
+[shape: TEXT_BOX (17), name=Text 36]
+ECONOMIC FEASIBILITY
+[shape: TEXT_BOX (17), name=Text 37]
+Development cost
+Infrastructure / resource requirements
+[shape: TEXT_BOX (17), name=Text 41]
+SCALABILITY & SUSTAINABILITY
+[shape: TEXT_BOX (17), name=Text 42]
+Future expansion potential
+Long-term usability, maintenance & scalability
+[shape: AUTO_SHAPE (1), name=Rectangle 47]
+@AITHON2.0 Template Submission
+[shape: PICTURE (13), name=Picture 49]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 2]
+[PICTURE SHAPE]
+
+--- Slide 5 (layout: DEFAULT) ---
+[shape: TEXT_BOX (17), name=Text 22]
+IMPACT AND BENEFITS
+[shape: AUTO_SHAPE (1), name=Shape 24]
+[shape: TEXT_BOX (17), name=Text 25]
+1
+[shape: TEXT_BOX (17), name=Text 26]
+User Benefits
+[shape: AUTO_SHAPE (1), name=Shape 28]
+[shape: TEXT_BOX (17), name=Text 29]
+2
+[shape: TEXT_BOX (17), name=Text 30]
+Social Impact
+[shape: AUTO_SHAPE (1), name=Shape 32]
+[shape: TEXT_BOX (17), name=Text 33]
+3
+[shape: TEXT_BOX (17), name=Text 34]
+Economic Impact
+[shape: AUTO_SHAPE (1), name=Shape 36]
+[shape: TEXT_BOX (17), name=Text 37]
+4
+[shape: TEXT_BOX (17), name=Text 38]
+Environmental Impact
+[shape: AUTO_SHAPE (1), name=Shape 40]
+[shape: TEXT_BOX (17), name=Text 41]
+5
+[shape: TEXT_BOX (17), name=Text 42]
+Efficiency & Productivity
+[shape: TEXT_BOX (17), name=Text 47]
+IMPACT PATHWAY
+[shape: AUTO_SHAPE (1), name=Shape 48]
+[shape: TEXT_BOX (17), name=Text 49]
+Problem
+[shape: AUTO_SHAPE (1), name=Shape 50]
+[shape: AUTO_SHAPE (1), name=Shape 51]
+[shape: TEXT_BOX (17), name=Text 52]
+Solution
+[shape: AUTO_SHAPE (1), name=Shape 53]
+[shape: AUTO_SHAPE (1), name=Shape 54]
+[shape: TEXT_BOX (17), name=Text 55]
+Immediate
+Impact
+[shape: AUTO_SHAPE (1), name=Shape 56]
+[shape: AUTO_SHAPE (1), name=Shape 57]
+[shape: TEXT_BOX (17), name=Text 58]
+Long-Term
+Impact
+[shape: AUTO_SHAPE (1), name=Rectangle 63]
+@AITHON2.0 Template Submission
+[shape: PICTURE (13), name=Picture 65]
+[PICTURE SHAPE]
+[shape: PICTURE (13), name=Picture 2]
+[PICTURE SHAPE]
+
+--- Slide 6 (layout: DEFAULT) ---
+[shape: TEXT_BOX (17), name=Text 22]
+RESEARCH AND REFERENCES
+[shape: TEXT_BOX (17), name=Text 24]
+RESEARCH / LITERATURE SURVEY
+[shape: TEXT_BOX (17), name=Text 25]
+Relevant research papers
+Existing solutions & products
+Industry reports & market studies
+Datasets used for training / testing
+[shape: TEXT_BOX (17), name=Text 27]
+REFERENCES
+[shape: TEXT_BOX (17), name=Text 28]
+Research papers (IEEE / ACM / arXiv, etc.)
+Official websites & documentation
+APIs / SDKs referenced
+Government / official data sources
+[shape: PICTURE (13), name=Picture 31]
+[PICTURE SHAPE]
+[shape: AUTO_SHAPE (1), name=Rectangle 33]
+@AITHON2.0 Template Submission
+[shape: PICTURE (13), name=Picture 2]
+[PICTURE SHAPE]
+
+--- Slide 7 (layout: DEFAULT) ---
+[shape: TEXT_BOX (17), name=Text 22]
+IMPORTANT INSTRUCTIONS
+[shape: TEXT_BOX (17), name=Text 25]
+Keep all information concise and relevant.
+[shape: TEXT_BOX (17), name=Text 28]
+Clearly explain the problem and proposed solution.
+[shape: TEXT_BOX (17), name=Text 31]
+Use authentic research and reliable references.
+[shape: TEXT_BOX (17), name=Text 34]
+Ensure technical claims are realistic and implementable.
+[shape: TEXT_BOX (17), name=Text 37]
+Maintain consistency in fonts, colors, and formatting.
+[shape: TEXT_BOX (17), name=Text 40]
+Use diagrams / flowcharts wherever they improve understanding.
+[shape: TEXT_BOX (17), name=Text 43]
+Avoid unnecessary text and decorative elements.
+[shape: TEXT_BOX (17), name=Text 46]
+Ensure all team / project information is accurate.
+[shape: PICTURE (13), name=Picture 56]
+[PICTURE SHAPE]
+[shape: AUTO_SHAPE (1), name=Rectangle 58]
+@AITHON2.0 Template Submission
+[shape: PICTURE (13), name=Picture 2]
+[PICTURE SHAPE]
+
