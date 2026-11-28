@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOSHA — AIthon 2.0 Master Plan</title>
+<style>
+  :root{
+    --ink:#14303D;
+    --ink-soft:#2A4A57;
+    --sage:#7FB29A;
+    --sage-soft:#E7EEEE;
+    --amber:#E0A458;
+    --amber-soft:#F3E3DE;
+    --paper:#FAFAF8;
+    --card:#FFFFFF;
+    --line:#E2E8E8;
+    --text:#1C2B2E;
+    --text-mute:#5B6B6E;
+    --radius:14px;
+    --shadow:0 2px 10px rgba(20,48,61,0.06);
+    --shadow-lg:0 8px 30px rgba(20,48,61,0.10);
+    font-size:16px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Calibri","Segoe UI",Arial,sans-serif;
+    background:var(--paper);
+    color:var(--text);
+    line-height:1.55;
+  }
+  h1,h2,h3,h4{
+    font-family:"Cambria","Georgia",serif;
+    color:var(--ink);
+    margin:0 0 0.5em 0;
+    letter-spacing:0.2px;
+  }
+  a{color:var(--ink-soft);}
+
+  /* ---------- Layout shell ---------- */
+  .shell{ display:flex; min-height:100vh; }
+
+  nav.toc{
+    width:260px;
+    flex:0 0 260px;
+    background:var(--ink);
+    color:#eef4f4;
+    padding:28px 20px;
+    position:sticky;
+    top:0;
+    align-self:flex-start;
+    height:100vh;
+    overflow-y:auto;
+  }
+  nav.toc .brand{
+    font-family:"Cambria",serif;
+    font-size:1.5rem;
+    font-weight:700;
+    color:#fff;
+    margin-bottom:4px;
+  }
+  nav.toc .brand-sub{
+    font-size:0.78rem;
+    color:var(--sage);
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    margin-bottom:24px;
+  }
+  nav.toc ul{ list-style:none; padding:0; margin:0; }
+  nav.toc li{ margin-bottom:2px; }
+  nav.toc a{
+    display:block;
+    color:#c9dcdc;
+    text-decoration:none;
+    font-size:0.86rem;
+    padding:7px 10px;
+    border-radius:8px;
+    transition:background .15s;
+  }
+  nav.toc a:hover{ background:rgba(255,255,255,0.08); color:#fff; }
+  nav.toc .status-pill{
+    display:inline-block;
+    margin-top:20px;
+    font-size:0.7rem;
+    background:var(--amber);
+    color:var(--ink);
+    padding:4px 10px;
+    border-radius:20px;
+    font-weight:700;
+    letter-spacing:0.5px;
+  }
+
+  main{ flex:1; min-width:0; padding:0 0 80px 0; }
+
+  header.hero{
+    background:linear-gradient(135deg, var(--ink) 0%, #1d4351 100%);
+    color:#fff;
+    padding:64px 56px 48px 56px;
+  }
+  header.hero .eyebrow{
+    color:var(--sage);
+    text-transform:uppercase;
+    letter-spacing:2px;
+    font-size:0.8rem;
+    font-weight:700;
+    margin-bottom:14px;
+  }
+  header.hero h1{
+    color:#fff;
+    font-size:3rem;
+    margin-bottom:10px;
+  }
+  header.hero p.tagline{
+    font-size:1.15rem;
+    color:#dfeaea;
+    max-width:720px;
+    margin-bottom:28px;
+  }
+  header.hero .meta-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+  header.hero .meta-chip{
+    background:rgba(255,255,255,0.10);
+    border:1px solid rgba(255,255,255,0.18);
+    padding:8px 16px;
+    border-radius:30px;
+    font-size:0.85rem;
+    color:#eef4f4;
+  }
+  header.hero .meta-chip b{ color:var(--amber); }
+
+  section{
+    padding:52px 56px;
+    border-bottom:1px solid var(--line);
+    scroll-margin-top:20px;
+  }
+  section:nth-of-type(even){ background:#F3F6F5; }
+
+  .section-kicker{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:6px;
+  }
+  .section-kicker .num{
+    width:34px; height:34px;
+    border-radius:50%;
+    background:var(--ink);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-family:"Cambria",serif;
+    font-weight:700;
+    font-size:0.95rem;
+    flex:0 0 auto;
+  }
+  section h2{ font-size:1.6rem; margin-bottom:0; }
+  .section-sub{ color:var(--text-mute); margin:8px 0 28px 46px; max-width:800px; font-size:0.98rem;}
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 24px;
+    box-shadow:var(--shadow);
+  }
+  .card h3{ font-size:1.05rem; margin-bottom:10px; }
+  .grid{ display:grid; gap:18px; margin-left:46px; }
+  .grid-2{ grid-template-columns:repeat(2,1fr); }
+  .grid-3{ grid-template-columns:repeat(3,1fr); }
+  .grid-4{ grid-template-columns:repeat(4,1fr); }
+  @media (max-width:1000px){ .grid-2,.grid-3,.grid-4{ grid-template-columns:1fr; } }
+
+  .indent{ margin-left:46px; }
+
+  .pill{
+    display:inline-block;
+    font-size:0.72rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    padding:3px 10px;
+    border-radius:20px;
+    margin-bottom:10px;
+  }
+  .pill.decided{ background:var(--sage-soft); color:#1E5A44; border:1px solid var(--sage); }
+  .pill.dropped{ background:#FBEAEA; color:#9B3B3B; border:1px solid #E7B9B9; }
+  .pill.new{ background:var(--amber-soft); color:#8A5A22; border:1px solid var(--amber); }
+  .pill.todo{ background:#EFEFEF; color:#555; border:1px solid #cfcfcf; }
+
+  table{ width:100%; border-collapse:collapse; font-size:0.92rem; }
+  table th, table td{
+    text-align:left;
+    padding:10px 12px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  table th{
+    background:var(--sage-soft);
+    color:var(--ink);
+    font-family:"Cambria",serif;
+    font-weight:700;
+    font-size:0.82rem;
+    text-transform:uppercase;
+    letter-spacing:0.4px;
+  }
+  table tr:last-child td{ border-bottom:none; }
+  .table-wrap{ margin-left:46px; overflow-x:auto; border-radius:var(--radius); border:1px solid var(--line); box-shadow:var(--shadow); }
+  .table-wrap table{ margin:0; }
+  .table-wrap th, .table-wrap td{ background:var(--card); }
+  .table-wrap th{ background:var(--sage-soft); }
+
+  ul.check{ list-style:none; padding-left:0; margin:0; }
+  ul.check li{ position:relative; padding-left:26px; margin-bottom:8px; }
+  ul.check li::before{
+    content:"✓";
+    position:absolute; left:0; top:0;
+    color:var(--sage);
+    font-weight:700;
+  }
+  ul.plain{ margin:0; padding-left:20px; }
+  ul.plain li{ margin-bottom:6px; }
+
+  .quote-line{
+    border-left:3px solid var(--amber);
+    background:var(--amber-soft);
+    padding:14px 18px;
+    border-radius:0 10px 10px 0;
+    font-style:italic;
+    color:#5c451f;
+    margin:16px 46px 0 46px;
+  }
+
+  .diagram{
+    font-family:"Consolas","Courier New",monospace;
+    font-size:0.82rem;
+    background:var(--ink);
+    color:#cfe9df;
+    padding:22px 24px;
+    border-radius:var(--radius);
+    overflow-x:auto;
+    line-height:1.5;
+    white-space:pre;
+    margin-left:46px;
+  }
+  .diagram .hl{ color:var(--amber); }
+  .diagram .hl2{ color:#8fd6b6; }
+
+  .flow{
+    display:flex;
+    gap:0;
+    margin-left:46px;
+    flex-wrap:wrap;
+  }
+  .flow .step{
+    flex:1;
+    min-width:150px;
+    background:var(--card);
+    border:1px solid var(--line);
+    padding:16px;
+    position:relative;
+    box-shadow:var(--shadow);
+  }
+  .flow .step:first-child{ border-radius:var(--radius) 0 0 var(--radius); }
+  .flow .step:last-child{ border-radius:0 var(--radius) var(--radius) 0; }
+  .flow .step .step-num{
+    display:inline-block;
+    background:var(--ink);
+    color:#fff;
+    width:22px; height:22px;
+    border-radius:50%;
+    text-align:center;
+    font-size:0.75rem;
+    line-height:22px;
+    margin-bottom:8px;
+  }
+  .flow .step h4{ font-size:0.9rem; margin-bottom:4px; }
+  .flow .step p{ font-size:0.8rem; color:var(--text-mute); margin:0; }
+  .flow .step::after{
+    content:"→";
+    position:absolute;
+    right:-14px; top:50%;
+    transform:translateY(-50%);
+    color:var(--ink);
+    font-weight:700;
+    z-index:2;
+    background:var(--paper);
+    width:20px; text-align:center;
+  }
+  .flow .step:last-child::after{ content:""; }
+
+  .role-card{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px 20px;
+    background:var(--card);
+    box-shadow:var(--shadow);
+  }
+  .role-card .who{
+    font-family:"Cambria",serif;
+    font-weight:700;
+    color:var(--ink);
+    font-size:1.02rem;
+    margin-bottom:2px;
+  }
+  .role-card .who.pending{ color:#B15A2F; }
+  .role-card .what{
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    color:var(--sage);
+    font-weight:700;
+    margin-bottom:10px;
+  }
+
+  footer{
+    padding:36px 56px;
+    color:var(--text-mute);
+    font-size:0.82rem;
+    text-align:center;
+  }
+
+  .callout{
+    margin-left:46px;
+    border:1px dashed var(--amber);
+    background:#FFFBF3;
+    border-radius:var(--radius);
+    padding:16px 20px;
+    font-size:0.9rem;
+  }
+  .callout b{ color:#8A5A22; }
+
+  code{
+    background:#eef2f2;
+    border-radius:4px;
+    padding:1px 6px;
+    font-family:"Consolas","Courier New",monospace;
+    font-size:0.88em;
+  }
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <nav class="toc">
+    <div class="brand">KOSHA</div>
+    <div class="brand-sub">AIthon 2.0 Master Plan</div>
+    <ul>
+      <li><a href="#overview">Overview &amp; Pivot</a></li>
+      <li><a href="#problem">Problem &amp; Solution</a></li>
+      <li><a href="#competition">Competitive Landscape</a></li>
+      <li><a href="#architecture">System Architecture</a></li>
+      <li><a href="#stack">Technical Stack</a></li>
+      <li><a href="#monetization">Monetization Model</a></li>
+      <li><a href="#feasibility">Feasibility &amp; Viability</a></li>
+      <li><a href="#impact">Impact &amp; Benefits</a></li>
+      <li><a href="#research">Research &amp; References</a></li>
+      <li><a href="#team">Team &amp; Roles</a></li>
+      <li><a href="#timeline">Build Timeline</a></li>
+      <li><a href="#open">Open Items</a></li>
+    </ul>
+    <span class="status-pill">DRAFT · PRE-SUBMISSION</span>
+  </nav>
+
+  <main>
+
+    <header class="hero">
+      <div class="eyebrow">AIthon 2.0 · Medical, Healthcare &amp; AI Track</div>
+      <h1>KOSHA</h1>
+      <p class="tagline">An always-on AI health companion that continuously monitors a person's wellbeing, notices what a person or family would miss, and puts a free, unbypassable human escalation path in front of anything serious — no payments, no blockchain, no settlement layer.</p>
+      <div class="meta-row">
+        <div class="meta-chip">Team <b>Slothdevs</b></div>
+        <div class="meta-chip">Submission due <b>4 October 2026</b></div>
+        <div class="meta-chip">Predecessor project <b>KOSHA (AlgoVerse / x402)</b> — payments removed</div>
+        <div class="meta-chip">Template <b>AIthon 2.0 official (7 slides)</b></div>
+      </div>
+    </header>
+
+    <!-- ============ OVERVIEW ============ -->
+    <section id="overview">
+      <div class="section-kicker"><div class="num">1</div><h2>Overview &amp; Pivot from the AlgoVerse Version</h2></div>
+      <p class="section-sub">KOSHA started as a wellbeing <em>settlement layer</em> for AlgoVerse 2026, built entirely around x402 micropayments on Algorand. AIthon 2.0 has no payments requirement and no blockchain requirement — it is judged as a healthcare/AI product. This plan keeps the parts of the original design that were never actually about money, and removes everything that was.</p>
+
+      <div class="table-wrap">
+        <table>
+          <tr><th style="width:28%">Concept</th><th style="width:36%">AlgoVerse version</th><th>AIthon version</th></tr>
+          <tr>
+            <td><b>Core identity</b></td>
+            <td>Wellbeing settlement layer — pays per micro-service</td>
+            <td><span class="pill new">Reframed</span> AI health monitoring &amp; escalation agent — no money moves anywhere in the product</td>
+          </tr>
+          <tr>
+            <td><b>Safety Gate</b></td>
+            <td>Deterministic; bypasses <em>payment</em> logic on crisis trigger</td>
+            <td><span class="pill decided">Kept</span> Deterministic Escalation Gate; bypasses the <em>AI/chat</em> layer on a severe signal, straight to a human</td>
+          </tr>
+          <tr>
+            <td><b>Policy Engine</b></td>
+            <td>Deterministic; authorises a <em>purchase</em></td>
+            <td><span class="pill new">Reframed</span> Rules/Triage Engine; deterministic severity tiering &amp; routing — no purchase involved</td>
+          </tr>
+          <tr>
+            <td><b>Companion Agent</b></td>
+            <td>Forms a need hypothesis, routes to a paid provider</td>
+            <td><span class="pill decided">Kept</span> Forms a need/pattern hypothesis, never a diagnosis, always discloses it's AI</td>
+          </tr>
+          <tr>
+            <td><b>Settlement Service, x402, Algorand, USDC ASA, facilitator</b></td>
+            <td>Core of the product</td>
+            <td><span class="pill dropped">Dropped entirely</span> No payment rail of any kind in the built product</td>
+          </tr>
+          <tr>
+            <td><b>Privacy architecture</b> (isolated planes, no read path, k-anonymity for aggregates)</td>
+            <td>Employer can never see individual spend</td>
+            <td><span class="pill decided">Kept, reframed</span> Family/caregiver/clinician can never see raw data — only what the user explicitly consents to share</td>
+          </tr>
+          <tr>
+            <td><b>"Never diagnose, never treat"</b></td>
+            <td>Legal positioning vs. AI-therapy bans</td>
+            <td><span class="pill decided">Kept — more relevant, not less</span></td>
+          </tr>
+          <tr>
+            <td><b>Monetization</b></td>
+            <td>Flat SaaS + capped infra fee off real spend</td>
+            <td><span class="pill new">Reframed</span> Free core product; feature-gated Pro tier, no live billing (see §5)</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="callout indent" style="margin-top:24px;">
+        <b>Working assumption for this pass:</b> per instruction, KOSHA is treated as already capable of continuous monitoring (vitals, mood/check-ins, symptoms, medication adherence — whichever mix the team has already settled on). This document does not redesign the sensing layer; it defines the architecture, stack, and monetization posture around it, and how the team will build and present it.
+      </div>
+    </section>
+
+    <!-- ============ PROBLEM & SOLUTION ============ -->
+    <section id="problem">
+      <div class="section-kicker"><div class="num">2</div><h2>Problem &amp; Proposed Solution</h2></div>
+      <p class="section-sub">Maps directly onto AIthon slide 2 ("Idea Title" — problem, solution, tagline).</p>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>The problem</h3>
+          <p>Health decline is mostly <b>silent and continuous</b> — it happens between check-ups, not during them. India's own numbers show this isn't rare: most people with a serious, manageable condition don't know they have it, and most of those who know aren't controlled.</p>
+          <ul class="check" style="margin-top:12px;">
+            <li>101M Indians have diabetes, 136M prediabetic, 315M hypertensive (ICMR-INDIAB, <i>Lancet Diabetes &amp; Endocrinology</i>, 2023)</li>
+            <li>Of Indian adults with hypertension: only 27.9% are aware, 14.5% on treatment, 12.6% controlled (National NCD Monitoring Survey 2017–18)</li>
+            <li>Mental health gap persists alongside it: 59% of Indian employees report burnout symptoms — highest in the world (McKinsey Health Institute, 2023); Tele-MANAS has still taken 24.26 lakh crisis calls since Dec 2022</li>
+          </ul>
+          <p style="margin-top:10px; font-size:0.85rem; color:var(--text-mute);">Stats updated per <code>KOSHA-market-research.md</code> §8 — the old workplace/EAP numbers are swapped for ones that actually fit a health-<i>monitoring</i> pitch (the EAP numbers were about benefit utilisation, not about the silent-drift problem). Full sources in §8 of this document.</p>
+        </div>
+        <div class="card">
+          <h3>The proposed solution</h3>
+          <p><b>KOSHA is an AI health companion that watches continuously so the person doesn't have to.</b> It never diagnoses and never treats — it forms a pattern hypothesis, and either offers a self-care suggestion, nudges the person to check in with someone, or — for anything severe — opens a free, immediate route to a human, bypassing the AI layer entirely.</p>
+          <ul class="check" style="margin-top:12px;">
+            <li>Always-on monitoring instead of a once-a-year check-up or a benefit nobody opens</li>
+            <li>Deterministic escalation gate — never probabilistic, never an LLM's call, when stakes are high</li>
+            <li>Consent-gated sharing with family/clinician — never surveillance by default</li>
+            <li>Free at the core; monetization limited to a gated Pro tier (see §5), not to care itself</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="quote-line">One-line tagline (draft): "KOSHA watches so nothing slips through — and gets out of the way the moment something needs a human."</div>
+    </section>
+
+    <!-- ============ COMPETITIVE LANDSCAPE ============ -->
+    <section id="competition">
+      <div class="section-kicker"><div class="num">3</div><h2>Competitive Landscape &amp; Evidence</h2></div>
+      <p class="section-sub">Full detail in <code>../KOSHA-market-research.md</code>. Everything KOSHA does exists somewhere in the market individually — the defensible claim is the <b>combination</b> and the <b>architecture</b>, not novelty of any one feature. Do not claim "nothing like this exists" on stage.</p>
+
+      <div class="table-wrap">
+        <table>
+          <tr><th>Competitor</th><th>Covers</th><th>Gap vs. KOSHA</th></tr>
+          <tr><td>WHOOP, Oura, Google Health Coach</td><td>Body signals + LLM coach</td><td>No deterministic escalation gate found; no family sharing</td></tr>
+          <tr><td>ChatGPT Health, Copilot Health</td><td>Reactive Q&amp;A on connected records</td><td>Not always-on; escalation decided by the LLM itself</td></tr>
+          <tr><td>Wysa, Headspace Ebb</td><td>Mind check-ins, scripted safety</td><td>No body signals</td></tr>
+          <tr><td>Dozee Shravan (closest Indian comparable)</td><td>Monitoring + escalation + family alerts</td><td>Needs dedicated hardware; no companion/chat layer</td></tr>
+          <tr><td><b>KOSHA</b></td><td>Body + mind signals, one companion, rule-based gate, consent-gated sharing</td><td>No sensor in the hackathon build — be explicit about this on stage</td></tr>
+        </table>
+      </div>
+
+      <div class="quote-line" style="margin-top:18px;">The single strongest evidence line for the whole architecture: in a <i>Nature Medicine</i> study (Mount Sinai, Feb 2026), ChatGPT Health <b>under-triaged 52% of true emergencies</b> across 960 clinician-written scenarios. That is the one-number case for never letting the LLM decide escalation alone — exactly what KOSHA's deterministic gate is built to avoid.</div>
+
+      <div class="grid grid-2" style="margin-top:20px;">
+        <div class="card">
+          <h3>Where KOSHA is genuinely different</h3>
+          <ul class="plain" style="font-size:0.88rem;">
+            <li>Spans body <i>and</i> mind in one companion — the market splits these</li>
+            <li>Escalation is rule-based <i>and</i> the companion is an LLM — most gated products have no companion; most companions have no gate</li>
+            <li>The safety path is free — Google's coach sits in a $9.99/mo tier, Counsel charges $29/consult</li>
+            <li>No hardware purchase required, unlike Dozee Shravan</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Where to be honest about weaker ground</h3>
+          <ul class="plain" style="font-size:0.88rem;">
+            <li>No real sensor — every monitoring competitor has one; say plainly which signals are manual/simulated in the demo</li>
+            <li>Consent-gated sharing is a feature Apple shipped in 2021 — don't oversell as novel, sell as "table stakes done right"</li>
+            <li>No evaluation data yet — even 20–30 written test scenarios through the escalation gate (true emergency / non-urgent / minimising-symptoms) would match what Google, OpenAI and Wysa each lead with</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ARCHITECTURE ============ -->
+    <section id="architecture">
+      <div class="section-kicker"><div class="num">4</div><h2>System Architecture</h2></div>
+      <p class="section-sub"><span class="pill decided">Decided</span> Option A — <b>one integrated app, five features, one data flow.</b> Not five separate apps stitched together. The team is aiming for a working, demoable normal website, not a multi-process distributed system — and the market research confirms this isn't just simplicity for its own sake: no competitor combines all five traits below in one uncluttered product (§7 of <code>../KOSHA-market-research.md</code>), so splitting KOSHA into separate feature-apps would throw away the one real differentiator.</p>
+
+      <div class="grid grid-2" style="margin-bottom:24px;">
+        <div class="card">
+          <h3>The five features, one app</h3>
+          <ol style="font-size:0.88rem; padding-left:18px; margin:0;">
+            <li>Continuous body-signal monitoring</li>
+            <li>AI companion that explains patterns (never diagnoses)</li>
+            <li>Mental-wellbeing check-ins</li>
+            <li>Deterministic escalation gate — the one decision-maker the other four route through</li>
+            <li>Consent-gated family/clinician sharing — a permission layer over the same data, not a sixth screen</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>How it avoids overcrowding</h3>
+          <p style="font-size:0.88rem;">One home screen (today's signals + one chat entry point), one settings/consent screen, no per-feature navigation. Body signals and mind check-ins feed the <i>same</i> timeline and the <i>same</i> escalation gate — they are inputs, not separate product experiences the user has to learn one by one.</p>
+        </div>
+      </div>
+
+      <div class="diagram">┌────────────────────┐      ┌───────────────────────────────┐
+│   Web App (React)  │─────▶│        Backend API (FastAPI)   │
+│  user + caregiver   │◀─────│                                 │
+│  views, tier=free/pro     │  1. <span class="hl">Escalation Gate</span> (deterministic) │
+└────────────────────┘      │     runs FIRST on every input   │
+                             │     severe → <span class="hl2">bypass AI entirely</span>│
+                             │              │                  │
+                             │              ▼ no trigger        │
+                             │  2. Health Companion Agent (LLM) │
+                             │     forms hypothesis, never      │
+                             │     diagnoses                    │
+                             │              │                  │
+                             │              ▼                  │
+                             │  3. Rules/Triage Engine          │
+                             │     (deterministic severity tier,│
+                             │     <span class="hl2">modelled on NEWS2</span> bands)   │
+                             │              │                  │
+                             │      ┌───────┼────────┐          │
+                             │      ▼       ▼        ▼          │
+                             │  self-care  notify   <span class="hl">EMERGENCY</span>   │
+                             │  tip        family/   <span class="hl">ROUTE</span>       │
+                             │             clinician (free,      │
+                             │             (consent  always up,  │
+                             │              gated)   no deps)    │
+                             └───────────────┬─────────────────┘
+                                             ▼
+                             ┌───────────────────────────────┐
+                             │  PostgreSQL (Supabase)         │
+                             │  users · readings · consent    │
+                             │  tier flag (free/pro)          │
+                             └───────────────────────────────┘</div>
+
+      <div class="grid grid-3" style="margin-top:24px;">
+        <div class="card">
+          <h3>Non-negotiable, kept from the original safety design</h3>
+          <p style="font-size:0.9rem;">The Emergency Route must never depend on the AI layer, the database, or any other component being up. A person in a health crisis must always reach a human path, even if the rest of the demo breaks on stage.</p>
+        </div>
+        <div class="card">
+          <h3>Escalation is deterministic, not AI</h3>
+          <p style="font-size:0.9rem;">Same discipline as "never let an LLM authorise money" in the old design, applied to "never let an LLM alone decide someone isn't in danger." Severity tiering is rule-based and explainable.</p>
+        </div>
+        <div class="card">
+          <h3>Privacy by construction</h3>
+          <p style="font-size:0.9rem;">Caregiver/clinician views only ever read consent-gated, summarised data — never the raw personal store. No read path exists to remove; one is never created.</p>
+        </div>
+      </div>
+
+      <div class="callout indent" style="margin-top:22px;">
+        <b>Roadmap-only (do not build, describe as future scale on the Feasibility/Impact slides):</b> wearable integration (Health Connect / Google Health API / Apple HealthKit — see §4 correction on Google Fit's retirement), EHR/hospital record integration, ML-based anomaly detection beyond rule thresholds, multi-plane process separation. Label clearly as "planned next, not built."
+      </div>
+
+      <div class="callout indent" style="margin-top:14px; border-color:#9B3B3B; background:#FBEAEA;">
+        <b>Say this plainly on stage:</b> per the market research's single biggest gap finding — "every monitoring competitor owns or integrates a real sensor; the AIthon build has none." Manual or simulated readings are fine for a hackathon demo; implying a live wearable integration that isn't built is the fastest way to lose credibility with a judge who owns a WHOOP or an Oura.
+      </div>
+    </section>
+
+    <!-- ============ TECH STACK ============ -->
+    <section id="stack">
+      <div class="section-kicker"><div class="num">5</div><h2>Technical Stack</h2></div>
+      <p class="section-sub"><span class="pill decided">Decided</span> — mirrors AIthon's own Technical Approach slide categories exactly (Frontend/Backend, AI/ML, Cloud &amp; Deployment, Version Control/CI-CD).</p>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Frontend</h3>
+          <p><b>React + Vite</b> — same choice as the original KOSHA web app; fast, familiar to the team, PWA-capable for a live demo.</p>
+        </div>
+        <div class="card">
+          <h3>Backend</h3>
+          <p><b>FastAPI (Python)</b> — keeps the API and the AI/rules layer in one language, avoiding a cross-language integration boundary for something this size.</p>
+        </div>
+        <div class="card">
+          <h3>AI / ML layer</h3>
+          <p><b>Claude/GPT API</b> for the conversational Health Companion Agent (hypothesis-forming, never diagnosing) + a <b>rule-based severity/escalation engine</b> (deterministic, explainable) + optional <b>scikit-learn</b> anomaly detection on numeric readings if time allows.</p>
+        </div>
+        <div class="card">
+          <h3>Database</h3>
+          <p><b>PostgreSQL via Supabase</b> — relational fit for users/readings/consent/tier data; makes the "no member reference in the shared view" privacy pattern easy to demonstrate honestly.</p>
+        </div>
+        <div class="card">
+          <h3>Cloud &amp; deployment</h3>
+          <p><b>Render/Railway</b> (backend) + <b>Vercel</b> (frontend) + <b>Supabase</b> (DB) — free-tier friendly, minutes to deploy, no infra work competing with build time.</p>
+        </div>
+        <div class="card">
+          <h3>Version control &amp; CI/CD</h3>
+          <p><b>GitHub</b>, with <b>GitHub Actions</b> for basic lint/test on push if time allows. Don't claim CI/CD on the slide unless it's actually wired up.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top:24px;">
+        <table>
+          <tr><th>Layer</th><th>Choice</th></tr>
+          <tr><td>Auth</td><td>Supabase Auth (or Firebase Auth)</td></tr>
+          <tr><td>Voice input (optional)</td><td>Whisper API / browser Web Speech API</td></tr>
+          <tr><td>Wearable data (roadmap, not built)</td><td>Health Connect (Android) · Google Health API · Apple HealthKit — <s>not Google Fit</s> (retiring end of 2026) or Fitbit Web API (turning down Sept 2026). Both HealthKit and Health Connect need a native mobile app, not the web app.</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ MONETIZATION ============ -->
+    <section id="monetization">
+      <div class="section-kicker"><div class="num">6</div><h2>Monetization Model</h2></div>
+      <p class="section-sub"><span class="pill decided">Decided</span> — combined approach: a real, working feature-gate (Option 4) presented visually through a mockup upgrade screen (Option 2). No payment gateway is built or wired to anything. This is deliberately the option that keeps the demo focused on health/AI, not on a second, unrelated compliance surface.</p>
+
+      <div class="flow">
+        <div class="step">
+          <span class="step-num">1</span>
+          <h4>Free tier (real, fully functional)</h4>
+          <p>Continuous monitoring, escalation gate, self-care suggestions — the entire safety-critical path. Never gated. This is the whole product for most users.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <h4>Tier flag in the data model</h4>
+          <p>A real <code>tier: free | pro</code> field on the user record. Actually changes what the UI unlocks — this is genuine, working code, not a slide claim.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <h4>Pro-gated features</h4>
+          <p>Multi-family-member view, long-term trend charts, clinician-ready export. Visibly locked behind an "Upgrade" screen.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">4</span>
+          <h4>Mockup upgrade screen</h4>
+          <p>A static, clearly-labeled "Upgrade to KOSHA Pro" screen. No processor wired in — button is honestly labeled "billing coming post-hackathon," not left to silently fail.</p>
+        </div>
+      </div>
+
+      <div class="quote-line" style="margin-top:26px;">"Free forever: continuous monitoring, anomaly detection, and emergency escalation — because gating safety behind a paywall is the wrong tradeoff for a health product. Pro (post-hackathon): family sharing, long-term trend analytics, clinician export. The tiering is already built into the data model; billing is the only missing piece."</div>
+    </section>
+
+    <!-- ============ FEASIBILITY ============ -->
+    <section id="feasibility">
+      <div class="section-kicker"><div class="num">7</div><h2>Feasibility &amp; Viability</h2></div>
+      <p class="section-sub">Maps directly onto AIthon slide 4.</p>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Technical feasibility</h3>
+          <ul class="plain">
+            <li>Every component in the chosen stack is off-the-shelf, hosted, free-tier available — nothing bespoke to build from scratch</li>
+            <li>LLM APIs (Claude/GPT) already do hypothesis-style reasoning well; the hard part (severity gating) is intentionally kept simple/rule-based, not ML-dependent</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Operational feasibility</h3>
+          <ul class="plain">
+            <li>Single web app, no install, no hardware — as easy to adopt as any consumer health app</li>
+            <li>Consent flow is explicit and simple: nothing is shared with family/clinician until the user turns it on</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Economic feasibility</h3>
+          <ul class="plain">
+            <li>Near-zero build cost — every hosting/DB/CI choice has a workable free tier</li>
+            <li>No payment processor, no blockchain fees, no settlement cost of any kind at this stage</li>
+            <li>Revenue path exists (Pro tier) without needing to be live for the hackathon</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Scalability &amp; sustainability</h3>
+          <ul class="plain">
+            <li>Tier flag is the exact hook a real billing system plugs into later — no re-architecture needed to monetize</li>
+            <li>Roadmap: wearable/EHR ingestion, ML anomaly detection, multi-plane isolation — same shape as the original KOSHA scale plan, applied to health monitoring instead of spend</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ IMPACT ============ -->
+    <section id="impact">
+      <div class="section-kicker"><div class="num">8</div><h2>Impact &amp; Benefits</h2></div>
+      <p class="section-sub">Maps directly onto AIthon slide 5 (5 impact categories + Impact Pathway).</p>
+
+      <div class="grid grid-4">
+        <div class="card"><h3>User benefits</h3><p style="font-size:0.88rem;">Continuous awareness of one's own health signals, without needing to know something's wrong first. Free at the core, so cost is never the reason someone doesn't use it.</p></div>
+        <div class="card"><h3>Social impact</h3><p style="font-size:0.88rem;">Closes the gap for the 40% who avoid support over confidentiality fear — sharing is consent-gated, never default-on.</p></div>
+        <div class="card"><h3>Economic impact</h3><p style="font-size:0.88rem;">Free-tier monitoring reduces the cost of late detection — cheaper for individuals and health systems than crisis-stage intervention.</p></div>
+        <div class="card"><h3>Environmental impact</h3><p style="font-size:0.88rem;">Software-only, on-device-leaning inference; no new hardware manufacturing required (mirrors the "runs on what you already own" argument from the team's SIH project).</p></div>
+        <div class="card"><h3>Efficiency &amp; productivity</h3><p style="font-size:0.88rem;">Replaces episodic, once-a-year check-ins with continuous, low-friction signal — catches drift early instead of after it compounds.</p></div>
+      </div>
+
+      <div class="flow" style="margin-top:24px;">
+        <div class="step"><span class="step-num">1</span><h4>Problem</h4><p>Health issues build up silently between check-ups; support exists but discovery/confidentiality kill utilisation.</p></div>
+        <div class="step"><span class="step-num">2</span><h4>Solution</h4><p>Always-on AI companion + deterministic escalation gate + consent-gated sharing.</p></div>
+        <div class="step"><span class="step-num">3</span><h4>Immediate impact</h4><p>Earlier self-awareness, faster routing to the right kind of help, zero cost barrier.</p></div>
+        <div class="step"><span class="step-num">4</span><h4>Long-term impact</h4><p>Fewer crisis-stage interventions, better-informed clinicians (with consent), a sustainable Pro-tier revenue path.</p></div>
+      </div>
+    </section>
+
+    <!-- ============ RESEARCH ============ -->
+    <section id="research">
+      <div class="section-kicker"><div class="num">9</div><h2>Research &amp; References</h2></div>
+      <p class="section-sub">Maps directly onto AIthon slide 6. Sourced from <code>../KOSHA-market-research.md</code> (4 October 2026), which independently verified every figure below with a link. Re-open each link before quoting on a slide — some are secondary summaries of primary studies.</p>
+      <div class="table-wrap">
+        <table>
+          <tr><th style="width:26%">Finding</th><th style="width:38%">Source</th><th>Use on slide</th></tr>
+          <tr><td>ChatGPT Health under-triaged 52% of true emergencies across 960 scenarios</td><td><i>Nature Medicine</i>, Mount Sinai, Feb 2026</td><td>Technical/Innovation — the core justification for a deterministic gate</td></tr>
+          <tr><td>NEWS2 early-warning score: 0–4 low risk, single param scoring 3 → urgent, 5–6 key threshold, 7+ emergency</td><td>Royal College of Physicians</td><td>Technical — names the rule source behind severity tiers</td></tr>
+          <tr><td>101M Indians diabetic, 136M prediabetic, 315M hypertensive</td><td>ICMR-INDIAB, <i>Lancet Diabetes &amp; Endocrinology</i>, 2023</td><td>Problem statement</td></tr>
+          <tr><td>Among hypertensive Indian adults: 27.9% aware, 14.5% treated, 12.6% controlled</td><td>National NCD Monitoring Survey 2017–18</td><td>Problem statement — "silent drift between check-ups," with a citation</td></tr>
+          <tr><td>59% of Indian employees report burnout symptoms — highest in the world</td><td>McKinsey Health Institute, 2023</td><td>Problem statement — mental-health half of the pitch</td></tr>
+          <tr><td>93.95 crore ABHA health accounts, 105 crore linked records (Jul 2026)</td><td>Ayushman Bharat Digital Mission</td><td>Scalability/roadmap — India's record-connector equivalent to what US products use</td></tr>
+          <tr><td>Tele-MANAS: 24.26 lakh calls, Dec 2022–Jul 2025, 20 languages</td><td>Digital Health News (RTI)</td><td>Impact — the free human route already exists at scale in India</td></tr>
+          <tr><td>India shipped 114.2M wearables in 2025; smartwatches avg. ~$26.5</td><td>IDC</td><td>Scalability — cheap devices already widespread</td></tr>
+          <tr><td>Google Fit retiring; Fitbit Web API turning down Sept 2026</td><td>Android Developers · Momentum</td><td>Technical — justifies Health Connect/Google Health API choice, see §4</td></tr>
+        </table>
+      </div>
+      <div class="callout indent" style="margin-top:18px;"><b>Full source list with links:</b> see the "Sources" section at the end of <code>../KOSHA-market-research.md</code> — organised by category (wearables, LLM health assistants, mental-health companions, triage, remote monitoring, regulation, India context). <b>Still to add:</b> any academic papers the team sources independently beyond what market research covered (it was desk research over a few hours, not exhaustive — see its own §9 "Limits of this research").</div>
+    </section>
+
+    <!-- ============ TEAM ============ -->
+    <section id="team">
+      <div class="section-kicker"><div class="num">10</div><h2>Team &amp; Roles</h2></div>
+      <p class="section-sub"><span class="pill todo">Needs confirmation</span> Same 6-person Slothdevs team carried over from the SIH/DHRUVA submission. Six functional roles are proposed below, mirroring the stack in §4. Names below are only the ones on record from the original KOSHA hackathon docs (4 of 6) — <b>please confirm all 6 names and which person takes which role</b> (see note at the end of this section).</p>
+
+      <div class="grid grid-3">
+        <div class="role-card">
+          <div class="what">Role 1 · Frontend &amp; UX</div>
+          <div class="who pending">Name pending confirmation</div>
+          <p style="font-size:0.86rem; margin-top:8px;">React + Vite app: monitoring dashboard, chat UI, consent controls, the Pro-tier mockup upgrade screen.</p>
+        </div>
+        <div class="role-card">
+          <div class="what">Role 2 · Backend &amp; API</div>
+          <div class="who pending">Name pending confirmation</div>
+          <p style="font-size:0.86rem; margin-top:8px;">FastAPI service, data models, the <code>tier</code> feature-gating logic, integration glue between frontend and AI/rules layers.</p>
+        </div>
+        <div class="role-card">
+          <div class="what">Role 3 · AI / Companion Agent</div>
+          <div class="who pending">Name pending confirmation</div>
+          <p style="font-size:0.86rem; margin-top:8px;">LLM integration for the Health Companion Agent — hypothesis-forming prompt design, disclosure behaviour, conversational flow.</p>
+        </div>
+        <div class="role-card">
+          <div class="what">Role 4 · Escalation Engine &amp; Safety Architecture</div>
+          <div class="who pending">Name pending confirmation</div>
+          <p style="font-size:0.86rem; margin-top:8px;">Deterministic rules/triage engine, emergency routing logic, consent &amp; privacy model — the safety story of the pitch.</p>
+        </div>
+        <div class="role-card">
+          <div class="what">Role 5 · Database, DevOps &amp; Deployment</div>
+          <div class="who pending">Name pending confirmation</div>
+          <p style="font-size:0.86rem; margin-top:8px;">Supabase schema, Render/Vercel deployment, GitHub Actions, keeping the live demo environment stable.</p>
+        </div>
+        <div class="role-card">
+          <div class="what">Role 6 · Research, Documentation &amp; Presentation</div>
+          <div class="who pending">Name pending confirmation</div>
+          <p style="font-size:0.86rem; margin-top:8px;">Problem research &amp; citations, AIthon PPT build, demo script, rehearsal, keeping claims honest and defensible.</p>
+        </div>
+      </div>
+
+      <div class="callout indent" style="margin-top:24px;">
+        <b>On record from the original KOSHA hackathon docs (role not yet mapped):</b> Vedashree Bhanage (Team Lead), Shreyas Yeole, Harshawardhan Salunkhe, Soham Patki.<br><br>
+        <b>Still needed:</b> the other 2 of the 6 team members' names, and — for all 6 — which of the roles above (or the equivalent split used on the SIH/DHRUVA deck, if you'd rather mirror that 1:1) each person owns. Once confirmed, this section gets filled in with real names in place of "Name pending confirmation."
+      </div>
+    </section>
+
+    <!-- ============ TIMELINE ============ -->
+    <section id="timeline">
+      <div class="section-kicker"><div class="num">11</div><h2>Build Timeline to 4 October</h2></div>
+      <div class="table-wrap">
+        <table>
+          <tr><th style="width:22%">Phase</th><th>Focus</th></tr>
+          <tr><td><b>Now → Architecture lock</b></td><td>Confirm this document's decisions; assign the 6 roles; scaffold repo (frontend, backend, DB schema)</td></tr>
+          <tr><td><b>Build week</b></td><td>Escalation gate + rules engine first (it's the safety story — build and demo it working before anything else); Companion Agent chat; tier-gating logic; mockup upgrade screen</td></tr>
+          <tr><td><b>Integration &amp; deploy</b></td><td>Deploy to Render/Vercel/Supabase; end-to-end pass: message → hypothesis → severity tier → correct route</td></tr>
+          <tr><td><b>PPT build</b></td><td>Fill the official AIthon 2.0 template using this document as source material; drop in team photos once the images folder is ready</td></tr>
+          <tr><td><b>Final days</b></td><td>Rehearsal, screenshot/recording of a real escalation firing (mirrors the "capture a real settled transaction" discipline from the AlgoVerse deck — here it's "capture a real escalation," equally load-bearing for credibility)</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ OPEN ITEMS ============ -->
+    <section id="open">
+      <div class="section-kicker"><div class="num">12</div><h2>Open Items</h2></div>
+      <div class="indent">
+        <ul class="check">
+          <li>Confirm the 2 missing team member names + full 6-way role assignment (§10)</li>
+          <li>Confirm the specific health signals KOSHA monitors for this pitch (vitals / mood / symptoms / medication / other)</li>
+          <li>Drop in the team/project photo assets once ready, for the PPT's Technical Approach and title slides</li>
+          <li>AIthon Problem Statement ID/Title/Category, if one is assigned (same style as SIH's <code>SIH26168</code>) — needed for the title slide</li>
+          <li>Share the actual AIthon guidelines document if there's more detail beyond the template file, so this plan can be checked against it</li>
+          <li><span class="pill decided">Resolved</span> Statistics swapped per market research §8 (ICMR-INDIAB, hypertension cascade) — see §9</li>
+          <li><span class="pill decided">Resolved</span> Architecture confirmed as one integrated app covering all 5 features — see §4</li>
+          <li><span class="pill decided">Resolved</span> Google Fit correction applied (retiring) — see §5</li>
+          <li>Build a small evaluation set (20–30 written scenarios: true emergency / non-urgent / family-minimising-symptoms) and run them through the escalation gate — matches what Google/OpenAI/Wysa each lead with, per market research §8.4</li>
+          <li>Decide and clearly label, before the final deck, exactly which signals are real/manual input vs. simulated for the demo — market research flags this as the single biggest credibility risk (§7)</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      KOSHA · Team Slothdevs · AIthon 2.0 — Medical, Healthcare &amp; AI Track · Master planning document, not the final submission.
+    </footer>
+
+  </main>
+</div>
+
+</body>
+</html>
